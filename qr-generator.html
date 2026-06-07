@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR ساز | Kamran Mahmoudi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --font-fa:'Vazirmatn',sans-serif;
+  --font-en:'Space Mono',monospace;
+  --radius-sm:10px;--radius-md:16px;--radius-lg:24px;--radius-xl:32px;
+  --t:0.45s cubic-bezier(.4,0,.2,1);
+}
+
+/* ============================================================
+   THEME 1 — MIDNIGHT AURORA (dark purple/teal)
+   ============================================================ */
+body.t1{
+  --bg:#07080f;
+  --orb1:#3d1fff22;--orb2:#00e5c022;--orb3:#7000ff18;
+  --surface:rgba(255,255,255,0.04);
+  --surface-border:rgba(255,255,255,0.09);
+  --glass:rgba(255,255,255,0.06);
+  --glass-border:rgba(255,255,255,0.13);
+  --glass-shine:rgba(255,255,255,0.08);
+  --accent:#6040ff;--accent2:#00e5c0;
+  --btn:linear-gradient(135deg,#6040ff,#00e5c0);
+  --btn-shadow:0 4px 32px #6040ff55;
+  --text:#f0f0ff;--text-muted:#8888aa;--text-dim:#44445a;
+  --tag-bg:rgba(96,64,255,0.18);--tag:#a080ff;
+  --success:#00e5a0;--error:#ff4466;
+  --input-bg:rgba(0,0,0,0.3);
+  --glow1:0 0 60px #6040ff30,0 0 120px #6040ff15;
+  --glow2:0 0 40px #00e5c025;
+  --bar:linear-gradient(90deg,#6040ff,#00e5c0,#6040ff);
+}
+
+/* ============================================================
+   THEME 2 — SOLAR FIRE (dark orange/red)
+   ============================================================ */
+body.t2{
+  --bg:#0f0800;
+  --orb1:#ff5a0025;--orb2:#ffaa0018;--orb3:#ff000015;
+  --surface:rgba(255,140,0,0.05);
+  --surface-border:rgba(255,140,0,0.12);
+  --glass:rgba(255,200,100,0.06);
+  --glass-border:rgba(255,180,50,0.15);
+  --glass-shine:rgba(255,220,120,0.07);
+  --accent:#ff6a00;--accent2:#ffcc00;
+  --btn:linear-gradient(135deg,#ff6a00,#ffcc00);
+  --btn-shadow:0 4px 32px #ff6a0055;
+  --text:#fff5e0;--text-muted:#aa8850;--text-dim:#554422;
+  --tag-bg:rgba(255,106,0,0.18);--tag:#ffaa44;
+  --success:#aaff55;--error:#ff4455;
+  --input-bg:rgba(0,0,0,0.35);
+  --glow1:0 0 60px #ff6a0030,0 0 100px #ff6a0015;
+  --glow2:0 0 40px #ffcc0020;
+  --bar:linear-gradient(90deg,#ff6a00,#ffcc00,#ff6a00);
+}
+
+/* ============================================================
+   THEME 3 — OCEAN DEPTH (dark blue/cyan)
+   ============================================================ */
+body.t3{
+  --bg:#010d1a;
+  --orb1:#0050ff22;--orb2:#00ccff18;--orb3:#004daa18;
+  --surface:rgba(0,150,255,0.05);
+  --surface-border:rgba(0,200,255,0.10);
+  --glass:rgba(0,200,255,0.06);
+  --glass-border:rgba(0,210,255,0.14);
+  --glass-shine:rgba(100,240,255,0.07);
+  --accent:#0088ff;--accent2:#00e0ff;
+  --btn:linear-gradient(135deg,#0088ff,#00e0ff);
+  --btn-shadow:0 4px 32px #0088ff55;
+  --text:#d0f0ff;--text-muted:#4488aa;--text-dim:#1a3a55;
+  --tag-bg:rgba(0,136,255,0.18);--tag:#44ccff;
+  --success:#00ffaa;--error:#ff3355;
+  --input-bg:rgba(0,0,0,0.35);
+  --glow1:0 0 60px #0088ff30,0 0 100px #0088ff15;
+  --glow2:0 0 40px #00e0ff20;
+  --bar:linear-gradient(90deg,#0088ff,#00e0ff,#0088ff);
+}
+
+/* ============================================================
+   THEME 4 — ROSE QUARTZ (light pastel pink)
+   ============================================================ */
+body.t4{
+  --bg:#fdf4f8;
+  --orb1:#ff80b522;--orb2:#c040ff15;--orb3:#ff40a018;
+  --surface:rgba(255,100,160,0.06);
+  --surface-border:rgba(255,100,160,0.14);
+  --glass:rgba(255,255,255,0.55);
+  --glass-border:rgba(255,150,200,0.25);
+  --glass-shine:rgba(255,255,255,0.6);
+  --accent:#d63080;--accent2:#8833cc;
+  --btn:linear-gradient(135deg,#d63080,#8833cc);
+  --btn-shadow:0 4px 32px #d6308055;
+  --text:#2a0820;--text-muted:#885570;--text-dim:#ccaacc;
+  --tag-bg:rgba(214,48,128,0.1);--tag:#aa2266;
+  --success:#22aa66;--error:#cc2244;
+  --input-bg:rgba(255,255,255,0.7);
+  --glow1:0 4px 40px #d6308022;
+  --glow2:0 4px 24px #8833cc15;
+  --bar:linear-gradient(90deg,#d63080,#8833cc,#d63080);
+}
+
+/* ============================================================
+   THEME 5 — MATCHA ZEN (light green/earthy)
+   ============================================================ */
+body.t5{
+  --bg:#f2f5ee;
+  --orb1:#4a8c3022;--orb2:#aacc4418;--orb3:#228c6618;
+  --surface:rgba(60,100,30,0.06);
+  --surface-border:rgba(80,130,40,0.14);
+  --glass:rgba(255,255,255,0.5);
+  --glass-border:rgba(100,160,50,0.22);
+  --glass-shine:rgba(200,240,150,0.15);
+  --accent:#3d7a1a;--accent2:#88cc22;
+  --btn:linear-gradient(135deg,#3d7a1a,#88cc22);
+  --btn-shadow:0 4px 32px #3d7a1a44;
+  --text:#1a2a0a;--text-muted:#5a7a3a;--text-dim:#aac0aa;
+  --tag-bg:rgba(61,122,26,0.1);--tag:#3d7a1a;
+  --success:#1a8c44;--error:#cc2222;
+  --input-bg:rgba(255,255,255,0.65);
+  --glow1:0 4px 40px #3d7a1a18;
+  --glow2:0 4px 24px #88cc2215;
+  --bar:linear-gradient(90deg,#3d7a1a,#88cc22,#3d7a1a);
+}
+
+/* ============================================================
+   BASE LAYOUT
+   ============================================================ */
+body{
+  font-family:var(--font-fa);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:background var(--t),color var(--t);
+  overflow-x:hidden;
+}
+
+/* Animated background orbs */
+.bg-orbs{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(80px);
+  animation:drift 12s ease-in-out infinite alternate;
+}
+.orb1{width:600px;height:600px;background:var(--orb1);top:-10%;left:-10%;animation-duration:14s;}
+.orb2{width:500px;height:500px;background:var(--orb2);bottom:-10%;right:-5%;animation-duration:18s;animation-delay:-5s;}
+.orb3{width:350px;height:350px;background:var(--orb3);top:40%;left:40%;animation-duration:10s;animation-delay:-9s;}
+@keyframes drift{
+  from{transform:translate(0,0) scale(1);}
+  to{transform:translate(40px,30px) scale(1.08);}
+}
+
+.wrapper{
+  position:relative;z-index:1;
+  max-width:960px;margin:0 auto;
+  padding:2rem 1.5rem 5rem;
+}
+
+/* ============================================================
+   LIQUID GLASS MIXIN (applied via .glass class)
+   ============================================================ */
+.glass{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-lg);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.18),
+    inset 0 1px 0 var(--glass-shine),
+    inset 0 -1px 0 rgba(0,0,0,0.05);
+  transition:background var(--t),border-color var(--t),box-shadow var(--t);
+  position:relative;overflow:hidden;
+}
+
+/* Inner shimmer line */
+.glass::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--glass-shine) 40%,var(--glass-border) 60%,transparent);
+  pointer-events:none;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:2.5rem;padding:1rem 1.5rem;
+  gap:1rem;
+}
+
+.logo-group{display:flex;align-items:center;gap:1rem;}
+
+.logo-icon{
+  width:52px;height:52px;border-radius:16px;flex-shrink:0;
+  background:var(--btn);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--btn-shadow);
+  transition:box-shadow var(--t),transform 0.3s ease;
+}
+.logo-icon:hover{transform:scale(1.06) rotate(-3deg);}
+.logo-icon svg{width:28px;height:28px;stroke:white;fill:none;stroke-width:2;}
+
+.logo-title{font-size:1.5rem;font-weight:900;line-height:1.1;letter-spacing:-0.03em;}
+.logo-sub{font-family:var(--font-en);font-size:0.65rem;color:var(--text-muted);letter-spacing:0.12em;margin-top:2px;}
+
+/* ============================================================
+   THEME SWITCHER PILLS
+   ============================================================ */
+.theme-bar{
+  display:flex;align-items:center;gap:0.4rem;
+  background:var(--surface);
+  border:1px solid var(--surface-border);
+  border-radius:50px;padding:6px 8px;
+  backdrop-filter:blur(12px);
+  flex-wrap:wrap;
+}
+
+.theme-pill{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid transparent;
+  cursor:pointer;transition:transform 0.25s,border-color 0.25s;
+  position:relative;flex-shrink:0;
+}
+.theme-pill::after{
+  content:'';position:absolute;inset:-4px;
+  border-radius:50%;border:2px solid transparent;
+  transition:border-color 0.25s;
+}
+.theme-pill.active::after{border-color:var(--accent);}
+.theme-pill:hover{transform:scale(1.15);}
+
+.tp1{background:linear-gradient(135deg,#6040ff,#00e5c0);}
+.tp2{background:linear-gradient(135deg,#ff6a00,#ffcc00);}
+.tp3{background:linear-gradient(135deg,#0088ff,#00e0ff);}
+.tp4{background:linear-gradient(135deg,#d63080,#8833cc);}
+.tp5{background:linear-gradient(135deg,#3d7a1a,#88cc22);}
+
+/* ============================================================
+   MAIN GRID
+   ============================================================ */
+.main-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1.25rem;align-items:start;
+}
+@media(max-width:680px){
+  .main-grid{grid-template-columns:1fr;}
+  .header{flex-wrap:wrap;}
+}
+
+/* ============================================================
+   CARD (glass variant)
+   ============================================================ */
+.card{padding:1.5rem;}
+.card-label{
+  font-family:var(--font-en);font-size:0.65rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--text-dim);margin-bottom:1rem;
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+.tabs{
+  display:flex;gap:4px;margin-bottom:1.25rem;
+  background:var(--surface);border:1px solid var(--surface-border);
+  border-radius:50px;padding:4px;width:fit-content;
+  backdrop-filter:blur(12px);
+}
+.tab-btn{
+  padding:0.45rem 1.1rem;border-radius:50px;
+  border:none;background:transparent;
+  color:var(--text-muted);
+  font-family:var(--font-fa);font-size:0.85rem;font-weight:600;
+  cursor:pointer;transition:all 0.3s ease;
+  display:flex;align-items:center;gap:0.4rem;white-space:nowrap;
+}
+.tab-btn.active{
+  background:var(--btn);color:#fff;
+  box-shadow:var(--btn-shadow);
+}
+.tab-btn:not(.active):hover{color:var(--text);}
+.tab-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.5;}
+
+/* ============================================================
+   TEXTAREA
+   ============================================================ */
+textarea{
+  width:100%;min-height:170px;
+  background:var(--input-bg);
+  border:1.5px solid var(--surface-border);
+  border-radius:var(--radius-md);
+  color:var(--text);
+  font-family:var(--font-fa);font-size:0.9rem;line-height:1.75;
+  padding:0.9rem 1rem;resize:vertical;outline:none;
+  transition:border-color 0.25s,box-shadow 0.25s,background 0.4s;
+  direction:rtl;
+  backdrop-filter:blur(8px);
+}
+textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(var(--accent-rgb,100,100,255),0.15),var(--glow2);
+}
+textarea::placeholder{color:var(--text-dim);}
+
+/* ============================================================
+   FILE DROP
+   ============================================================ */
+.file-drop{
+  border:2px dashed var(--surface-border);
+  border-radius:var(--radius-md);
+  padding:2rem 1rem;text-align:center;
+  cursor:pointer;transition:all 0.3s;
+  background:var(--input-bg);
+  position:relative;overflow:hidden;
+  backdrop-filter:blur(8px);
+}
+.file-drop:hover,.file-drop.dragover{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(100,100,255,0.1),var(--glow2);
+}
+.file-drop input[type=file]{
+  position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;
+}
+.upload-icon{
+  width:52px;height:52px;margin:0 auto 0.75rem;
+  background:var(--surface);border:1px solid var(--surface-border);
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+}
+.upload-icon svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:2;}
+.drop-text{font-size:0.9rem;color:var(--text-muted);margin-bottom:0.2rem;}
+.drop-hint{font-size:0.72rem;color:var(--text-dim);font-family:var(--font-en);}
+
+/* File info strip */
+.file-info{
+  display:none;align-items:center;gap:0.7rem;
+  background:var(--surface);border:1px solid var(--surface-border);
+  border-radius:10px;padding:0.65rem 1rem;margin-top:0.75rem;
+}
+.file-info.show{display:flex;}
+.file-info svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:2;flex-shrink:0;}
+.file-name{font-size:0.8rem;font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.file-size{font-family:var(--font-en);font-size:0.7rem;color:var(--text-muted);flex-shrink:0;}
+.file-remove{background:none;border:none;cursor:pointer;color:var(--text-dim);transition:color 0.2s;display:flex;flex-shrink:0;}
+.file-remove:hover{color:var(--error);}
+.file-remove svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.5;}
+
+/* Progress bar */
+.progress-wrap{height:3px;background:var(--surface-border);border-radius:3px;margin-top:0.5rem;display:none;overflow:hidden;}
+.progress-wrap.show{display:block;}
+.progress-fill{height:100%;width:0%;border-radius:3px;background:var(--bar);background-size:200%;animation:barflow 1.5s linear infinite;}
+@keyframes barflow{from{background-position:100% 0;}to{background-position:-100% 0;}}
+
+/* ============================================================
+   CAPACITY METER
+   ============================================================ */
+.cap-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:0.5rem;margin-bottom:0.25rem;
+}
+.cap-label{font-family:var(--font-en);font-size:0.68rem;color:var(--text-dim);}
+.cap-val{font-family:var(--font-en);font-size:0.68rem;color:var(--tag);font-weight:700;}
+.cap-bar-wrap{height:4px;background:var(--surface-border);border-radius:4px;overflow:hidden;}
+.cap-bar-fill{
+  height:100%;border-radius:4px;
+  background:var(--bar);background-size:200%;
+  transition:width 0.5s ease;width:0%;
+}
+.cap-bar-fill.danger{background:linear-gradient(90deg,#ff4466,#ff8800);}
+
+/* ============================================================
+   OPTIONS
+   ============================================================ */
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:1rem;}
+.opt-group label{display:block;font-size:0.68rem;color:var(--text-dim);margin-bottom:0.3rem;font-family:var(--font-en);letter-spacing:0.04em;}
+
+select{
+  width:100%;
+  background:var(--input-bg);
+  border:1.5px solid var(--surface-border);
+  border-radius:8px;
+  color:var(--text);
+  font-family:var(--font-fa);font-size:0.82rem;
+  padding:0.4rem 0.65rem;outline:none;cursor:pointer;
+  transition:border-color 0.25s;
+  -webkit-appearance:none;appearance:none;
+  backdrop-filter:blur(8px);
+}
+select:focus{border-color:var(--accent);}
+
+input[type=range]{
+  -webkit-appearance:none;width:100%;
+  height:4px;background:var(--surface-border);
+  border-radius:4px;outline:none;margin-top:8px;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;
+  background:var(--btn);border-radius:50%;cursor:pointer;
+  box-shadow:0 0 0 3px var(--bg);
+}
+
+.color-row{display:flex;gap:0.6rem;margin-top:0.75rem;align-items:center;}
+.color-item{display:flex;align-items:center;gap:0.4rem;flex:1;}
+.color-item label{font-size:0.68rem;color:var(--text-dim);font-family:var(--font-en);white-space:nowrap;}
+input[type=color]{
+  width:34px;height:34px;border-radius:8px;
+  border:1.5px solid var(--surface-border);
+  background:none;cursor:pointer;padding:2px;outline:none;
+}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0;border-radius:5px;}
+input[type=color]::-webkit-color-swatch{border-radius:5px;border:none;}
+
+/* ============================================================
+   GENERATE BUTTON (Liquid)
+   ============================================================ */
+.generate-btn{
+  width:100%;margin-top:1.25rem;
+  padding:1rem;
+  background:var(--btn);
+  border:none;border-radius:var(--radius-md);
+  color:white;font-family:var(--font-fa);font-size:1rem;font-weight:700;
+  cursor:pointer;letter-spacing:0.02em;
+  display:flex;align-items:center;justify-content:center;gap:0.5rem;
+  box-shadow:var(--btn-shadow);
+  transition:opacity 0.3s,transform 0.2s,box-shadow 0.3s;
+  position:relative;overflow:hidden;
+}
+.generate-btn::after{
+  content:'';position:absolute;
+  top:-50%;left:-60%;width:40%;height:200%;
+  background:rgba(255,255,255,0.18);
+  transform:skewX(-20deg);
+  animation:shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer{
+  0%{left:-60%;}60%,100%{left:140%;}
+}
+.generate-btn:hover{opacity:0.92;transform:translateY(-2px);box-shadow:var(--glow1);}
+.generate-btn:active{transform:translateY(0);}
+.generate-btn svg{width:18px;height:18px;stroke:white;fill:none;stroke-width:2.5;flex-shrink:0;}
+
+/* Spinner */
+.spinner{
+  width:18px;height:18px;border-radius:50%;
+  border:2.5px solid rgba(255,255,255,0.3);
+  border-top-color:white;
+  animation:spin 0.7s linear infinite;display:none;
+}
+.spinner.show{display:block;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ============================================================
+   ALERTS
+   ============================================================ */
+.alert{
+  display:none;padding:0.65rem 0.9rem;
+  border-radius:10px;font-size:0.82rem;
+  margin-top:0.75rem;align-items:center;gap:0.5rem;
+  animation:fadeUp 0.3s ease;
+}
+.alert.show{display:flex;}
+.alert svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.5;flex-shrink:0;}
+.alert-error{background:rgba(255,50,80,0.12);border:1px solid rgba(255,50,80,0.3);color:var(--error);}
+.alert-success{background:rgba(0,220,150,0.12);border:1px solid rgba(0,220,150,0.3);color:var(--success);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ============================================================
+   QR OUTPUT PANEL
+   ============================================================ */
+.qr-panel{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;min-height:340px;
+  padding:2rem 1.5rem;gap:1.25rem;
+}
+
+/* Empty state */
+.qr-empty{
+  display:flex;flex-direction:column;align-items:center;gap:0.75rem;
+  animation:fadeUp 0.4s ease;
+}
+.qr-empty-ring{
+  width:80px;height:80px;border-radius:20px;
+  border:2px dashed var(--surface-border);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface);
+}
+.qr-empty-ring svg{width:36px;height:36px;stroke:var(--text-dim);fill:none;stroke-width:1.5;}
+.qr-empty-txt{font-size:0.82rem;color:var(--text-dim);text-align:center;line-height:1.6;}
+
+/* QR Output */
+#qr-output{display:none;flex-direction:column;align-items:center;gap:1.1rem;width:100%;animation:fadeUp 0.45s ease;}
+#qr-output.show{display:flex;}
+
+/* Liquid glass QR frame */
+.qr-frame{
+  position:relative;padding:1.25rem;
+  background:rgba(255,255,255,0.92);
+  border-radius:var(--radius-lg);
+  box-shadow:
+    0 12px 48px rgba(0,0,0,0.22),
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    var(--glow2);
+  backdrop-filter:blur(0);
+}
+
+/* Decorative corner accents */
+.qr-frame::before,.qr-frame::after{
+  content:'';position:absolute;
+  width:24px;height:24px;
+  border:3px solid var(--accent);
+  transition:border-color var(--t);
+}
+.qr-frame::before{top:-4px;right:-4px;border-left:none;border-bottom:none;border-radius:0 6px 0 0;}
+.qr-frame::after{bottom:-4px;left:-4px;border-right:none;border-top:none;border-radius:0 0 6px 0;}
+
+/* Extra corner via inner pseudo */
+.qr-frame-inner{position:relative;}
+.qr-frame-inner::before,.qr-frame-inner::after{
+  content:'';position:absolute;
+  width:24px;height:24px;
+  border:3px solid var(--accent2);
+  transition:border-color var(--t);z-index:2;pointer-events:none;
+}
+.qr-frame-inner::before{top:-16px;left:-16px;border-right:none;border-bottom:none;border-radius:6px 0 0 0;}
+.qr-frame-inner::after{bottom:-16px;right:-16px;border-left:none;border-top:none;border-radius:0 0 0 6px;}
+
+.qr-frame canvas,.qr-frame img{display:block !important;}
+
+/* Badges */
+.badge-row{display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:center;}
+.badge{
+  padding:0.22rem 0.65rem;
+  background:var(--tag-bg);color:var(--tag);
+  border-radius:50px;border:1px solid rgba(var(--accent-rgb,100,100,255),0.2);
+  font-family:var(--font-en);font-size:0.66rem;font-weight:700;letter-spacing:0.04em;
+  transition:background var(--t),color var(--t);
+}
+
+/* Download buttons */
+.dl-row{display:flex;gap:0.5rem;width:100%;}
+.dl-btn{
+  flex:1;padding:0.6rem 0.4rem;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:10px;
+  color:var(--text-muted);
+  font-family:var(--font-fa);font-size:0.76rem;font-weight:600;
+  cursor:pointer;transition:all 0.25s;
+  display:flex;align-items:center;justify-content:center;gap:0.3rem;
+  backdrop-filter:blur(12px);
+}
+.dl-btn:hover{border-color:var(--accent);color:var(--tag);background:var(--tag-bg);}
+.dl-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.5;flex-shrink:0;}
+
+/* ============================================================
+   CHAR / SIZE COUNTER
+   ============================================================ */
+.counter-row{display:flex;justify-content:space-between;align-items:center;margin-top:0.3rem;}
+.counter-txt{font-family:var(--font-en);font-size:0.68rem;color:var(--text-dim);}
+.counter-accent{color:var(--tag);font-weight:700;}
+.size-val{color:var(--tag);font-weight:700;font-family:var(--font-en);}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{
+  margin-top:3rem;padding:1.5rem;
+  display:flex;flex-direction:column;align-items:center;gap:0.4rem;
+}
+.footer-made{font-size:0.78rem;color:var(--text-dim);}
+.footer-author{
+  font-size:1.05rem;font-weight:700;
+  background:var(--btn);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;letter-spacing:0.01em;
+}
+.footer-ver{font-family:var(--font-en);font-size:0.65rem;color:var(--text-dim);margin-top:0.2rem;}
+
+/* Tab panels */
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* Scroll to top indicator */
+.gen-txt{display:flex;align-items:center;gap:0.5rem;}
+.gen-txt svg{display:block;}
+</style>
+</head>
+<body class="t1">
+
+<!-- Animated background orbs -->
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<div class="wrapper">
+
+  <!-- ===== HEADER ===== -->
+  <header class="glass header">
+    <div class="logo-group">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+          <path d="M14 14h3v3h-3zM17 17h3v3h-3z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-title">QR ساز</div>
+        <div class="logo-sub">QR CODE GENERATOR</div>
+      </div>
+    </div>
+
+    <!-- 5 Theme pills -->
+    <div class="theme-bar">
+      <button class="theme-pill tp1 active" onclick="setTheme('t1',this)" title="Midnight Aurora"></button>
+      <button class="theme-pill tp2" onclick="setTheme('t2',this)" title="Solar Fire"></button>
+      <button class="theme-pill tp3" onclick="setTheme('t3',this)" title="Ocean Depth"></button>
+      <button class="theme-pill tp4" onclick="setTheme('t4',this)" title="Rose Quartz"></button>
+      <button class="theme-pill tp5" onclick="setTheme('t5',this)" title="Matcha Zen"></button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN GRID ===== -->
+  <div class="main-grid">
+
+    <!-- ===== LEFT: INPUT ===== -->
+    <div>
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('text',this)">
+          <svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+          متن / لینک
+        </button>
+        <button class="tab-btn" onclick="switchTab('file',this)">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          فایل
+        </button>
+      </div>
+
+      <!-- TEXT TAB -->
+      <div id="tab-text" class="tab-panel active">
+        <div class="glass card">
+          <div class="card-label">محتوای QR</div>
+          <textarea id="text-input"
+            placeholder="متن، URL، شماره تلفن (tel:)، ایمیل (mailto:)، WiFi، vCard و هر چیزی..."
+            oninput="onTextInput()" maxlength="7089"></textarea>
+          <!-- Char counter -->
+          <div class="counter-row">
+            <span class="counter-txt"><span class="counter-accent" id="char-count">0</span> / 7089 کاراکتر</span>
+            <span class="counter-txt">ظرفیت QR</span>
+          </div>
+          <!-- Capacity bar -->
+          <div class="cap-bar-wrap" style="margin-top:4px">
+            <div class="cap-bar-fill" id="text-cap-bar"></div>
+          </div>
+          <div id="text-alert" class="alert alert-error">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="text-alert-msg"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILE TAB -->
+      <div id="tab-file" class="tab-panel">
+        <div class="glass card">
+          <div class="card-label">آپلود فایل</div>
+          <div class="file-drop" id="file-drop"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event)">
+            <input type="file" id="file-input" onchange="handleFile(this.files[0])">
+            <div class="upload-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="drop-text">کلیک کنید یا فایل را بکشید</div>
+            <div class="drop-hint">MAX 150 KB — هر فرمتی</div>
+          </div>
+          <div class="progress-wrap" id="file-progress-bar">
+            <div class="progress-fill" id="file-progress-fill"></div>
+          </div>
+          <div class="file-info" id="file-info">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="file-name" id="file-name-text">—</span>
+            <span class="file-size" id="file-size-text">—</span>
+            <button class="file-remove" onclick="clearFile()">
+              <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <!-- File capacity bar -->
+          <div class="cap-row" id="file-cap-row" style="display:none">
+            <span class="cap-label">ظرفیت QR استفاده شده</span>
+            <span class="cap-val" id="file-cap-pct">0%</span>
+          </div>
+          <div class="cap-bar-wrap" id="file-cap-wrap" style="display:none">
+            <div class="cap-bar-fill" id="file-cap-bar"></div>
+          </div>
+          <div id="file-alert" class="alert alert-error">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="file-alert-msg"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPTIONS CARD -->
+      <div class="glass card" style="margin-top:1rem;">
+        <div class="card-label">تنظیمات QR</div>
+        <div class="opt-grid">
+          <div class="opt-group">
+            <label>سطح خطاپذیری (ECC)</label>
+            <select id="error-level">
+              <option value="L">پایین — L (7%)</option>
+              <option value="M" selected>متوسط — M (15%)</option>
+              <option value="Q">بالا — Q (25%)</option>
+              <option value="H">خیلی بالا — H (30%)</option>
+            </select>
+          </div>
+          <div class="opt-group">
+            <label>اندازه: <span class="size-val" id="size-val">300</span> px</label>
+            <input type="range" id="size-range" min="150" max="600" value="300" step="50"
+              oninput="document.getElementById('size-val').textContent=this.value">
+          </div>
+        </div>
+        <div class="color-row">
+          <div class="color-item">
+            <label>رنگ ماژول</label>
+            <input type="color" id="fg-color" value="#000000">
+          </div>
+          <div class="color-item">
+            <label>رنگ پس‌زمینه</label>
+            <input type="color" id="bg-color" value="#ffffff">
+          </div>
+        </div>
+      </div>
+
+      <!-- GENERATE BUTTON -->
+      <button class="generate-btn" onclick="generateQR()">
+        <svg id="gen-icon" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+          <path d="M14 14h3v3h-3zM17 17h3v3h-3z"/>
+        </svg>
+        <div class="spinner" id="gen-spinner"></div>
+        ساختن QR Code
+      </button>
+    </div>
+
+    <!-- ===== RIGHT: QR OUTPUT ===== -->
+    <div class="glass qr-panel" id="qr-panel">
+      <div class="card-label" style="align-self:flex-start">نتیجه</div>
+
+      <!-- Empty state -->
+      <div class="qr-empty" id="qr-empty">
+        <div class="qr-empty-ring">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+            <path d="M14 14h3v3h-3zM17 17h3v3h-3z"/>
+          </svg>
+        </div>
+        <div class="qr-empty-txt">QR Code شما<br>اینجا نمایش داده می‌شود</div>
+      </div>
+
+      <!-- Output -->
+      <div id="qr-output">
+        <div class="qr-frame">
+          <div class="qr-frame-inner" id="qr-container"></div>
+        </div>
+        <div class="badge-row" id="qr-meta"></div>
+        <div class="dl-row">
+          <button class="dl-btn" onclick="downloadQR('png')">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            PNG
+          </button>
+          <button class="dl-btn" onclick="downloadQR('svg')">
+            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            SVG
+          </button>
+          <button class="dl-btn" onclick="copyQR()">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            کپی
+          </button>
+        </div>
+        <div id="copy-alert" class="alert alert-success" style="width:100%">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>تصویر کپی شد!</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-grid -->
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="glass footer">
+    <div class="footer-made">ساخته شده توسط</div>
+    <div class="footer-author">کامران محمودی</div>
+    <div class="footer-ver">QR Generator v2.0 · 2025</div>
+  </footer>
+
+</div><!-- /wrapper -->
+
+<script>
+// ==================== THEME ====================
+function setTheme(cls, btn) {
+  document.body.className = cls;
+  document.querySelectorAll('.theme-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ==================== TABS ====================
+let currentTab = 'text';
+function switchTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  hideAlert('text-alert'); hideAlert('file-alert');
+}
+
+// ==================== TEXT INPUT ====================
+// Max QR capacity for each ECC level (numeric, binary)
+// Using binary max for version 40: L=2953 bytes, M=2331, Q=1663, H=1273
+// But as byte mode (UTF-8) we use:
+const QR_MAX = { L: 7089, M: 5596, Q: 3993, H: 3057 };
+// (characters for Latin; actual byte content may differ — we use chars as approx)
+
+function onTextInput() {
+  const val = document.getElementById('text-input').value;
+  const len = val.length;
+  document.getElementById('char-count').textContent = len;
+  const ecc = document.getElementById('error-level').value;
+  const max = QR_MAX[ecc];
+  const pct = Math.min(100, Math.round(len / max * 100));
+  const bar = document.getElementById('text-cap-bar');
+  bar.style.width = pct + '%';
+  bar.classList.toggle('danger', pct >= 90);
+}
+
+// ==================== FILE HANDLING ====================
+let currentFile = null, fileData = null;
+const MAX_FILE = 150 * 1024;
+
+function handleDragOver(e) { e.preventDefault(); document.getElementById('file-drop').classList.add('dragover'); }
+function handleDragLeave() { document.getElementById('file-drop').classList.remove('dragover'); }
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('file-drop').classList.remove('dragover');
+  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+}
+
+function handleFile(file) {
+  if (!file) return;
+  hideAlert('file-alert');
+  if (file.size > MAX_FILE) {
+    showAlert('file-alert', 'حجم فایل بیشتر از ۱۵۰ کیلوبایت است — فایل کوچک‌تری انتخاب کنید.', 'error');
+    clearFile(); return;
+  }
+  currentFile = file;
+  const pb = document.getElementById('file-progress-bar');
+  const pf = document.getElementById('file-progress-fill');
+  pb.classList.add('show'); pf.style.width = '0%';
+
+  const reader = new FileReader();
+  reader.onprogress = e => { if (e.lengthComputable) pf.style.width = Math.round(e.loaded/e.total*100)+'%'; };
+  reader.onload = e => {
+    pf.style.width = '100%';
+    fileData = e.target.result;
+    setTimeout(() => pb.classList.remove('show'), 600);
+
+    document.getElementById('file-info').classList.add('show');
+    document.getElementById('file-name-text').textContent = file.name;
+    document.getElementById('file-size-text').textContent = fmtBytes(file.size);
+
+    // Show capacity bar for file
+    const dataLen = fileData.length;
+    const ecc = document.getElementById('error-level').value;
+    const max = QR_MAX[ecc];
+    const pct = Math.min(100, Math.round(dataLen / max * 100));
+    document.getElementById('file-cap-row').style.display = 'flex';
+    document.getElementById('file-cap-wrap').style.display = 'block';
+    document.getElementById('file-cap-pct').textContent = pct + '%';
+    const bar = document.getElementById('file-cap-bar');
+    bar.style.width = pct + '%';
+    bar.classList.toggle('danger', pct >= 90);
+
+    if (dataLen > max) {
+      showAlert('file-alert', `محتوای فایل (${fmtBytes(dataLen)}) بیشتر از ظرفیت QR است. ECC را کاهش دهید یا فایل کوچک‌تر انتخاب کنید.`, 'error');
+    }
+  };
+  reader.onerror = () => { showAlert('file-alert','خطا در خواندن فایل.','error'); clearFile(); };
+  reader.readAsDataURL(file);
+}
+
+function clearFile() {
+  currentFile = null; fileData = null;
+  document.getElementById('file-info').classList.remove('show');
+  document.getElementById('file-input').value = '';
+  document.getElementById('file-cap-row').style.display = 'none';
+  document.getElementById('file-cap-wrap').style.display = 'none';
+  document.getElementById('file-progress-bar').classList.remove('show');
+}
+
+function fmtBytes(b) {
+  if (b < 1024) return b + ' B';
+  return (b/1024).toFixed(1) + ' KB';
+}
+
+// ==================== ALERTS ====================
+function showAlert(id, msg, type) {
+  const el = document.getElementById(id);
+  const msgEl = document.getElementById(id+'-msg');
+  if (msgEl) msgEl.textContent = msg;
+  el.className = 'alert show alert-'+(type||'error');
+}
+function hideAlert(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('show');
+}
+
+// ==================== GENERATE ====================
+async function generateQR() {
+  hideAlert('text-alert'); hideAlert('file-alert'); hideAlert('copy-alert');
+
+  let content = '';
+  if (currentTab === 'text') {
+    content = document.getElementById('text-input').value.trim();
+    if (!content) { showAlert('text-alert','متن یا لینک خالی است.','error'); return; }
+  } else {
+    if (!fileData) { showAlert('file-alert','ابتدا یک فایل انتخاب کنید.','error'); return; }
+    content = fileData;
+    const ecc = document.getElementById('error-level').value;
+    if (content.length > QR_MAX[ecc]) {
+      showAlert('file-alert','محتوا از ظرفیت QR بیشتر است. ECC را کاهش دهید.','error'); return;
+    }
+  }
+
+  setLoading(true);
+  await new Promise(r => setTimeout(r, 80));
+
+  try {
+    const size = parseInt(document.getElementById('size-range').value);
+    const ecc = document.getElementById('error-level').value;
+    const fg = document.getElementById('fg-color').value;
+    const bg = document.getElementById('bg-color').value;
+
+    const cont = document.getElementById('qr-container');
+    cont.innerHTML = '';
+
+    new QRCode(cont, {
+      text: content,
+      width: size, height: size,
+      colorDark: fg, colorLight: bg,
+      correctLevel: QRCode.CorrectLevel[ecc]
+    });
+
+    // Metadata badges
+    const meta = document.getElementById('qr-meta');
+    meta.innerHTML = '';
+    const byteLen = new Blob([content]).size;
+    const usedPct = Math.min(100, Math.round(content.length / QR_MAX[ecc] * 100));
+    [
+      'ECC: ' + ecc,
+      size + ' px',
+      fmtBytes(byteLen),
+      'ظرفیت: ' + usedPct + '%',
+      currentTab === 'file' ? currentFile.name.split('.').pop().toUpperCase() : 'TEXT'
+    ].forEach(t => {
+      const b = document.createElement('span');
+      b.className = 'badge'; b.textContent = t;
+      meta.appendChild(b);
+    });
+
+    document.getElementById('qr-empty').style.display = 'none';
+    document.getElementById('qr-output').classList.add('show');
+  } catch(err) {
+    const id = currentTab === 'text' ? 'text-alert' : 'file-alert';
+    showAlert(id, 'خطا: ' + err.message, 'error');
+  }
+  setLoading(false);
+}
+
+function setLoading(s) {
+  document.getElementById('gen-icon').style.display = s ? 'none' : '';
+  document.getElementById('gen-spinner').classList.toggle('show', s);
+}
+
+// ==================== DOWNLOAD ====================
+function downloadQR(fmt) {
+  const canvas = document.getElementById('qr-container').querySelector('canvas');
+  if (!canvas) return;
+  if (fmt === 'png') {
+    const a = document.createElement('a');
+    a.download = 'qr-code.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  } else {
+    const sz = canvas.width;
+    const ctx = canvas.getContext('2d');
+    const d = ctx.getImageData(0, 0, sz, sz).data;
+    const fg = document.getElementById('fg-color').value;
+    const bg = document.getElementById('bg-color').value;
+    let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${sz}" height="${sz}"><rect width="${sz}" height="${sz}" fill="${bg}"/>`;
+    for (let y = 0; y < sz; y++) {
+      for (let x = 0; x < sz; x++) {
+        const i = (y*sz+x)*4;
+        if (d[i] < 128) svg += `<rect x="${x}" y="${y}" width="1" height="1" fill="${fg}"/>`;
+      }
+    }
+    svg += '</svg>';
+    const a = document.createElement('a');
+    a.download = 'qr-code.svg';
+    a.href = URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+    a.click(); URL.revokeObjectURL(a.href);
+  }
+}
+
+// ==================== COPY ====================
+async function copyQR() {
+  const canvas = document.getElementById('qr-container').querySelector('canvas');
+  if (!canvas) return;
+  try {
+    const blob = await new Promise(r => canvas.toBlob(r,'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+  } catch { window.open(canvas.toDataURL(),'_blank'); }
+  const a = document.getElementById('copy-alert');
+  a.classList.add('show');
+  setTimeout(() => a.classList.remove('show'), 2200);
+}
+
+// Update capacity bar on ECC change
+document.getElementById('error-level').addEventListener('change', () => {
+  if (currentTab === 'text') onTextInput();
+});
+</script>
+</body>
+</html>
